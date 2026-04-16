@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aimee's 10K">
+  <link rel="manifest" href="manifest.json">
+  <title>Aimee's 10K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0D1117;
+      --surface:   #131B2E;
+      --border:    #1E2A3E;
+      --pink:      #E05A8A;
+      --pink-soft: rgba(224,90,138,0.15);
+      --pink-glow: rgba(224,90,138,0.3);
+      --green:     #2ECC8A;
+      --blue:      #5B9BD5;
+      --yellow:    #F0C040;
+      --text:      #F0F4F8;
+      --muted:     #8892A4;
+      --subtle:    #4A5568;
+      --nav-h:     64px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + 32px);
+    }
+
+    /* ── HEADER ── */
+    .page-header {
+      padding: 52px 20px 0;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    body.subpage .page-header { display: none; }
+    body.subpage .cards { display: none !important; }
+    .page-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+    .page-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 30px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .page-date { font-size: 13px; color: var(--muted); margin-top: 5px; }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+
+    /* ── WEEK PILL ── */
+    .week-pill {
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-glow);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── CARDS ── */
+    .cards { padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* ── COUNTDOWN CARD ── */
+    .countdown-card {
+      background: linear-gradient(135deg, #131B2E 0%, #1a1035 100%);
+      border-color: var(--pink-glow);
+    }
+    .countdown-inner { display: flex; align-items: center; gap: 16px; }
+    .countdown-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--pink);
+    }
+    .countdown-text h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 17px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .countdown-text p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .progress-bar-wrap { margin-top: 12px; background: rgba(255,255,255,0.08); border-radius: 99px; height: 6px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--pink); border-radius: 99px; transition: width 0.6s ease; }
+
+    /* ── TODAY CARD ── */
+    .today-card { border-color: var(--pink-glow); }
+    .today-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .today-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .session-badge {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .badge-speed  { background: rgba(240,192,64,0.15);  color: var(--yellow); border: 1px solid rgba(240,192,64,0.3); }
+    .badge-endure { background: rgba(91,155,213,0.15);  color: var(--blue);   border: 1px solid rgba(91,155,213,0.3); }
+    .badge-recovery{ background: rgba(46,204,138,0.15); color: var(--green);  border: 1px solid rgba(46,204,138,0.3); }
+
+    .session-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .week-goal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .week-goal-row .goal-icon { font-size: 16px; }
+    .week-goal-row p { font-size: 13px; color: var(--muted); }
+    .week-goal-row span { color: var(--text); font-weight: 500; }
+
+    .log-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Anton', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: var(--pink);
+      color: white;
+      transition: opacity 0.2s;
+    }
+    .log-btn:hover { opacity: 0.85; }
+    .log-btn.done {
+      background: rgba(46,204,138,0.15);
+      color: var(--green);
+      border: 1px solid rgba(46,204,138,0.3);
+      cursor: default;
+    }
+    .log-btn.rest {
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      cursor: default;
+    }
+
+    /* ── REST DAY CARD ── */
+    .rest-card { text-align: center; padding: 28px 18px; }
+    .rest-icon { font-size: 40px; margin-bottom: 10px; }
+    .rest-card h3 { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 6px; }
+    .rest-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* ── WIN STREAK CARD ── */
+    .streak-row { display: flex; align-items: center; gap: 10px; }
+    .streak-num { font-family: 'Anton', sans-serif; font-size: 38px; color: var(--yellow); line-height: 1; }
+    .streak-label h4 { font-size: 15px; font-weight: 600; }
+    .streak-label p  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .streak-dots { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .streak-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+    }
+    .streak-dot.done  { background: rgba(46,204,138,0.2);  border-color: var(--green); }
+    .streak-dot.today { background: var(--pink-soft); border-color: var(--pink); }
+
+    /* ── WEEK OVERVIEW CARD ── */
+    .week-sessions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .week-session-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .week-session-row.active { border-color: var(--pink-glow); background: var(--pink-soft); }
+    .week-session-row.complete { opacity: 0.5; }
+    .wsrow-icon { font-size: 18px; width: 28px; text-align: center; }
+    .wsrow-info { flex: 1; }
+    .wsrow-info h4 { font-size: 13px; font-weight: 600; }
+    .wsrow-info p  { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .wsrow-tick { font-size: 16px; }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(13,17,23,0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: stretch;
+      z-index: 100;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--subtle);
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: color 0.2s;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nav-item.active { color: var(--pink); }
+    .nav-item svg { width: 22px; height: 22px; }
+
+    /* ── LOG MODAL ── */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #131B2E;
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px 40px;
+      width: 100%;
+      max-width: 480px;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 99px; margin: 0 auto 20px; }
+    .modal-title { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 6px; display: block; }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--pink); }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feel-row { display: flex; gap: 8px; }
+    .feel-btn {
+      flex: 1; padding: 10px 4px; border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .feel-btn.selected { border-color: var(--pink); background: var(--pink-soft); }
+    .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      resize: none;
+      height: 72px;
+      transition: border-color 0.2s;
+    }
+    .form-textarea:focus { border-color: var(--pink); }
+    .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .btn-primary {
+      flex: 1; padding: 14px;
+      border-radius: 12px; border: none;
+      font-family: 'Anton', sans-serif;
+      font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase;
+      background: var(--pink); color: white; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .garmin-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #1DC0FF44;
+      background: rgba(29,192,255,0.08);
+      color: #1DC0FF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+    .garmin-btn:hover { opacity: 0.8; }
+    .divider-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px; color: var(--muted); font-size: 11px;
+    }
+    .divider-row::before, .divider-row::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* ── SUCCESS TOAST ── */
+    .toast {
+      position: fixed; bottom: calc(var(--nav-h) + 16px); left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #0D1117;
+      padding: 12px 22px; border-radius: 99px;
+      font-weight: 600; font-size: 14px;
+      z-index: 300; display: none;
+      animation: fadeInUp 0.3s ease;
+    }
+    @keyframes fadeInUp { from { opacity:0; transform: translateX(-50%) translateY(10px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div>
+    <p class="page-label">Aimee's 10K</p>
+    <h1 class="page-title" id="greeting">Hey Aimee!</h1>
+    <p class="page-date" id="todayDate"></p>
+  </div>
+  <div class="header-right">
+    <span class="week-pill" id="weekPill">Week 1</span>
+  </div>
+</div>
+
+<div class="cards">
+
+  <!-- COUNTDOWN CARD -->
+  <div class="card countdown-card" id="countdownCard">
+    <p class="card-label">Goal</p>
+    <div class="countdown-inner">
+      <div class="countdown-num" id="daysLeft">—</div>
+      <div class="countdown-text">
+        <h3>Days to your 10K</h3>
+        <p id="goalDateStr">Set your start date in Profile</p>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- TODAY'S SESSION CARD -->
+  <div id="todayCard"></div>
+
+  <!-- THIS WEEK CARD -->
+  <div class="card">
+    <p class="card-label">This Week</p>
+    <div class="week-sessions" id="weekSessions"></div>
+  </div>
+
+  <!-- STREAK CARD -->
+  <div class="card">
+    <p class="card-label">Your Wins</p>
+    <div class="streak-row">
+      <div class="streak-num" id="streakNum">0</div>
+      <div class="streak-label">
+        <h4 id="streakTitle">Sessions completed</h4>
+        <p id="streakSub">Every one counts. Keep going.</p>
+      </div>
+    </div>
+    <div class="streak-dots" id="streakDots"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+    Home
+  </button>
+  <button class="nav-item" onclick="showPage('plan')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Plan
+  </button>
+  <button class="nav-item" onclick="showPage('runs')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+    Runs
+  </button>
+  <button class="nav-item" onclick="showPage('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profile
+  </button>
+</nav>
+
+<!-- LOG SESSION MODAL -->
+<div class="modal-backdrop" id="logModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modalTitle">Log Your Run</h2>
+
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input class="form-input" type="date" id="logDate">
+    </div>
+
+    <button class="garmin-btn" id="garminSyncBtn" onclick="syncGarmin()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      Sync from Garmin
+    </button>
+    <div class="divider-row">or log manually</div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label class="form-label">Distance (km)</label>
+        <input class="form-input" type="number" id="logDistance" placeholder="5.2" step="0.1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Time (min)</label>
+        <input class="form-input" type="number" id="logTime" placeholder="32" step="1">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Avg Pace (min/km)</label>
+      <input class="form-input" type="text" id="logPace" placeholder="auto-calculated" readonly style="opacity:0.6">
+    </div>
+    <div class="form-group">
+      <label class="form-label">How did it feel?</label>
+      <div class="feel-row" id="feelRow">
+        <button class="feel-btn" data-val="1" onclick="selectFeel(this)">😴</button>
+        <button class="feel-btn" data-val="2" onclick="selectFeel(this)">😐</button>
+        <button class="feel-btn" data-val="3" onclick="selectFeel(this)">😊</button>
+        <button class="feel-btn" data-val="4" onclick="selectFeel(this)">💪</button>
+        <button class="feel-btn" data-val="5" onclick="selectFeel(this)">🔥</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notes (optional)</label>
+      <textarea class="form-textarea" id="logNotes" placeholder="How did it go? Anything to remember..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveLog()">Log It</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js?v=4"></script>
+<script src="garmin.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
